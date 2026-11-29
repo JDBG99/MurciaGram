@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Descubre MurciaGram, una galería visual para explorar los pueblos, monumentos, paisajes y gastronomía de la Región de Murcia.">
+
+    <meta property="og:title" content="MurciaGram | Descubre Murcia">
+    <meta property="og:description" content="Explora los rincones más bonitos de la Región de Murcia.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/img/murcia-desktop.jpg">
+
+    <title>MurciaGram | Descubre la Región de Murcia</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>MurciaGram</h1>
+        <p>Descubre la magia de la Región de Murcia</p>
+    </header>
+
+    <nav aria-label="Navegación principal">
+        <a href="#galeria">Galería</a>
+        <a href="#historia">Historia</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <aside>
+        <h2>Explora Murcia</h2>
+        <ul>
+            <li><a href="#lorca">Patrimonio</a></li>
+            <li><a href="#cartagena">Costa</a></li>
+            <li><a href="#caravaca">Naturaleza</a></li>
+            <li><a href="#murcia">Gastronomía</a></li>
+        </ul>
+    </aside>
+
+    <main id="galeria">
+        <section aria-labelledby="titulo-galeria">
+            <h2 id="titulo-galeria">Descubre nuestros municipios</h2>
+
+            <section class="gallery">
+
+                <!-- TARJETA DE LORCA -->
+                <article class="card" id="lorca">
+                    <input type="checkbox" id="save-lorca" class="save-toggle">
+                    <label for="save-lorca" class="save-button">
+                        Guardar población
+                    </label>
+
+                    <picture>
+                        <source
+                            media="(width <= 600px)"
+                            srcset="assets/img/lorca-mobile.jpg">
+                        <img
+                            src="assets/img/lorca-desktop.jpg"
+                            alt="Vista panorámica del castillo de Lorca"
+                            loading="lazy">
+                    </picture>
+
+                    <section class="overlay">
+                        <h3>Lorca</h3>
+                        <p>Descubre su impresionante castillo y su patrimonio histórico.</p>
+
+                        <button type="button" class="like-button"
+                            aria-label="Me gusta Lorca">♡</button>
+
+                        <a href="https://www.lorca.es/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Visitar la web oficial de Lorca">↗</a>
+                    </section>
+                </article>
+
+                <!-- TARJETA DE CARTAGENA -->
+                <article class="card" id="cartagena">
+                    <input type="checkbox" id="save-cartagena" class="save-toggle">
+                    <label for="save-cartagena" class="save-button">
+                        Guardar población
+                    </label>
+
+                    <picture>
+                        <source
+                            media="(width <= 600px)"
+                            srcset="assets/img/cartagena-mobile.jpg">
+                        <img
+                            src="assets/img/cartagena-desktop.jpg"
+                            alt="Puerto y patrimonio histórico de Cartagena"
+                            loading="lazy">
+                    </picture>
+
+                    <section class="overlay">
+                        <h3>Cartagena</h3>
+                        <p>Una ciudad mediterránea llena de historia y cultura.</p>
+
+                        <button type="button" class="like-button"
+                            aria-label="Me gusta Cartagena">♡</button>
+
+                        <a href="https://www.cartagena.es/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Visitar la web oficial de Cartagena">↗</a>
+                    </section>
+                </article>
+
+                <!-- TARJETA DE CARAVACA -->
+                <article class="card" id="caravaca">
+                    <input type="checkbox" id="save-caravaca" class="save-toggle">
+                    <label for="save-caravaca" class="save-button">
+                        Guardar población
+                    </label>
+
+                    <picture>
+                        <source
+                            media="(width <= 600px)"
+                            srcset="assets/img/caravaca-mobile.jpg">
+                        <img
+                            src="assets/img/caravaca-desktop.jpg"
+                            alt="Santuario de la Vera Cruz en Caravaca"
+                            loading="lazy">
+                    </picture>
+
+                    <section class="overlay">
+                        <h3>Caravaca de la Cruz</h3>
+                        <p>Un destino de peregrinación rodeado de naturaleza.</p>
+
+                        <button type="button" class="like-button"
+                            aria-label="Me gusta Caravaca">♡</button>
+
+                        <a href="https://www.caravaca.org/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Visitar la web oficial de Caravaca">↗</a>
+                    </section>
+                </article>
+
+                <!-- TARJETA DE MURCIA -->
+                <article class="card" id="murcia">
+                    <input type="checkbox" id="save-murcia" class="save-toggle">
+                    <label for="save-murcia" class="save-button">
+                        Guardar población
+                    </label>
+
+                    <picture>
+                        <source
+                            media="(width <= 600px)"
+                            srcset="assets/img/murcia-mobile.jpg">
+                        <img
+                            src="assets/img/murcia-desktop.jpg"
+                            alt="Catedral de Murcia y su entorno urbano"
+                            loading="lazy">
+                    </picture>
+
+                    <section class="overlay">
+                        <h3>Murcia</h3>
+                        <p>Descubre su catedral, plazas y deliciosa gastronomía.</p>
+
+                        <button type="button" class="like-button"
+                            aria-label="Me gusta Murcia">♡</button>
+
+                        <a href="https://www.murcia.es/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Visitar la web oficial de Murcia">↗</a>
+                    </section>
+                </article>
+
+            </section>
+        </section>
+
+        <section id="historia">
+            <h2>La Región de Murcia</h2>
+            <p>
+                Murcia es una región llena de historia, cultura,
+                paisajes naturales y gastronomía mediterránea.
+            </p>
+        </section>
+    </main>
+
+    <footer id="contacto">
+        <p>© 2026 MurciaGram - Descubre la Región de Murcia</p>
+    </footer>
+
+</body>
+</html>

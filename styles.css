@@ -1,0 +1,336 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f5f7;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* CABECERA */
+
+header {
+    background: #176b50;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    font-size: 2rem;
+}
+
+/* NAVEGACIÓN */
+
+nav {
+    background: #104c3b;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+/* MENÚ LATERAL */
+
+aside {
+    background: white;
+    padding: 20px;
+}
+
+aside ul {
+    list-style: none;
+}
+
+aside a {
+    color: #176b50;
+    text-decoration: none;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+main {
+    padding: 20px;
+}
+
+main h2 {
+    margin-bottom: 20px;
+}
+
+/* GALERÍA MÓVIL: UNA COLUMNA */
+
+.gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* TARJETAS */
+
+.card {
+    position: relative;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+}
+
+.card picture {
+    display: block;
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: filter 0.4s ease;
+}
+
+/* BOTÓN GUARDAR */
+
+.save-toggle {
+    position: absolute;
+    opacity: 0;
+}
+
+.save-button {
+    position: absolute;
+    z-index: 3;
+    top: 12px;
+    right: 12px;
+    background: white;
+    color: #176b50;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+/* OVERLAY */
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+    padding: 20px;
+
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.overlay a,
+.like-button {
+    color: white;
+    font-size: 1.8rem;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+/* HOVER Y FOCO */
+
+.card:hover,
+.card:focus-within {
+    transform: scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    border-color: #176b50;
+}
+
+.card:hover .overlay,
+.card:focus-within .overlay {
+    opacity: 1;
+}
+
+.card:hover img,
+.card:focus-within img {
+    filter: brightness(0.5);
+}
+
+/* EFECTO PERMANENTE AL GUARDAR */
+
+.card:has(.save-toggle:checked) {
+    border: 3px solid #176b50;
+    box-shadow: 0 0 20px rgba(23, 107, 80, 0.4);
+    transform: scale(0.97);
+}
+
+.card:has(.save-toggle:checked) .save-button {
+    background: #176b50;
+    color: white;
+}
+
+/* FOOTER */
+
+footer {
+    background: #104c3b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* =================================
+   TABLETA: 600px - 800px
+================================= */
+
+@media (width >= 600px) and (width <= 800px) {
+
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .card img {
+        height: 250px;
+    }
+
+    aside {
+        text-align: center;
+    }
+
+    aside ul {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+}
+
+/* =================================
+   ESCRITORIO: MÁS DE 800px
+================================= */
+
+@media (width > 800px) {
+
+    body {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas:
+            "header header"
+            "nav nav"
+            "aside main"
+            "footer footer";
+        min-height: 100vh;
+    }
+
+    header {
+        grid-area: header;
+    }
+
+    nav {
+        grid-area: nav;
+    }
+
+    aside {
+        grid-area: aside;
+        width: 220px;
+        padding: 30px 20px;
+    }
+
+    aside ul {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    main {
+        grid-area: main;
+    }
+
+    .gallery {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .card {
+        flex: 1 1 280px;
+        max-width: 450px;
+    }
+
+    .card img {
+        height: 300px;
+    }
+
+    footer {
+        grid-area: footer;
+    }
+}
+
+/* =================================
+   MODO IMPRESIÓN
+================================= */
+
+@media print {
+
+    body {
+        background: white;
+        color: black;
+        display: block;
+    }
+
+    aside,
+    nav,
+    .save-button,
+    .like-button,
+    .overlay a {
+        display: none !important;
+    }
+
+    header,
+    footer {
+        background: white;
+        color: black;
+    }
+
+    main {
+        padding: 0;
+    }
+
+    .gallery {
+        display: block;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+        margin-bottom: 20px;
+    }
+
+    .overlay {
+        position: static;
+        opacity: 1;
+        background: white;
+        color: black;
+    }
+
+    .card img {
+        filter: none;
+        height: auto;
+    }
+}
